@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duck Tactics — Política de Privacidade / Privacy Policy</title>
+<meta name="description" content="Política de Privacidade do jogo Duck Tactics (SkyDuckStudio).">
+<style>
+  :root { --bg:#fbfaf7; --fg:#1f2328; --muted:#5b636e; --accent:#c2410c; --line:#e4e1da; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181c; --fg:#e8e6e1; --muted:#a3a9b2; --accent:#fb923c; --line:#2c3036; --card:#1d2025; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  header nav { display:flex; gap:12px; flex-wrap:wrap; margin:8px 0 24px; }
+  header nav a { color:var(--accent); font-weight:600; text-decoration:none; border:1px solid var(--line); padding:4px 12px; border-radius:999px; background:var(--card); }
+  h1 { font-size:1.7rem; line-height:1.25; margin:0 0 4px; }
+  h2 { font-size:1.2rem; margin:32px 0 8px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:1rem; margin:20px 0 4px; }
+  .meta { color:var(--muted); margin:0 0 16px; }
+  .lang { margin-top:48px; }
+  ul { padding-left:22px; } li { margin:4px 0; }
+  a { color:var(--accent); }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+  footer { color:var(--muted); font-size:.9rem; margin-top:48px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Duck Tactics</h1>
+  <p class="meta">SkyDuckStudio</p>
+  <nav><a href="#pt">Português</a><a href="#en">English</a><a href="#excluir">Excluir conta / Delete account</a></nav>
+</header>
+
+<!-- ======================= PORTUGUÊS ======================= -->
+<section id="pt" lang="pt-BR">
+<h1>Política de Privacidade</h1>
+<p class="meta">Última atualização: 4 de dezembro de 2026<br>
+Responsável: SkyDuckStudio (W. Reis) · Contato: <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
+
+<h2>1. Resumo</h2>
+<div class="box"><ul>
+  <li>Seu progresso fica salvo no seu aparelho. Ao jogar sozinho contra o computador (Partida Rápida, Reinos, Tutorial), o jogo envia, <strong>se você não desligar</strong>, um <strong>registro anônimo de cada partida</strong> usado só para treinar a IA do jogo (seção 3.7). Você pode desligar em <em>Configurações</em>.</li>
+  <li>O jogo mostra <strong>anúncios em vídeo opcionais</strong> (Google AdMob), que você só assiste se quiser ganhar uma dica extra.</li>
+  <li>Quando você usa o <strong>modo Online</strong>, o jogo se conecta aos serviços do Google Firebase e ao outro jogador.</li>
+  <li>A conta com e-mail é <strong>opcional</strong>. Não pedimos nome real, telefone, localização, contatos, fotos ou microfone.</li>
+  <li>Não há compras dentro do app e não vendemos dados.</li>
+</ul></div>
+
+<h2>2. Anúncios (Google AdMob)</h2>
+<ul>
+  <li>O jogo usa o SDK de anúncios do Google (AdMob). O único formato é o <strong>vídeo com recompensa</strong>, opcional: depois da dica grátis da partida, você pode escolher assistir a um vídeo curto para ganhar outra dica. Não há banners nem anúncios em tela cheia forçados.</li>
+  <li>O SDK é iniciado quando o jogo abre. Para exibir e medir anúncios e evitar fraudes, o Google pode coletar o <strong>ID de publicidade</strong> do aparelho, o endereço IP, informações do aparelho e do app (modelo, sistema, idioma) e interações com o anúncio.</li>
+  <li>Os anúncios podem ser personalizados conforme as configurações do Google e o seu consentimento, quando exigido pela lei da sua região.</li>
+  <li>Você pode redefinir ou excluir o ID de publicidade em <em>Configurações do Android → Google → Anúncios</em>.</li>
+  <li>Saiba como o Google usa esses dados: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</li>
+</ul>
+
+<h2>3. Dados no modo Online</h2>
+<h3>3.1 Identificador anônimo</h3>
+<ul>
+  <li>Ao abrir o Online (ou ao abrir o jogo, enquanto o registro de partidas solo da seção 3.7 estiver ligado), o jogo cria uma conta anônima no Firebase Authentication: um identificador aleatório, sem nome e sem e-mail. Ele serve para entrar nas salas e registrar partidas.</li>
+</ul>
+<h3>3.2 Nome no jogo</h3>
+<ul>
+  <li>É o apelido que você digita (até 24 caracteres; o padrão é "Pato"). O outro jogador o vê. <strong>Não use seu nome real</strong> se não quiser.</li>
+</ul>
+<h3>3.3 Salas e partida rápida online</h3>
+<ul>
+  <li>Os dados da sala ficam no Firebase Realtime Database e são apagados quando a sala fecha: código da sala, identificadores anônimos dos jogadores, nome do anfitrião, um identificador técnico da conexão e horários técnicos.</li>
+  <li>Na partida rápida online, enquanto espera um adversário, a sala aparece numa lista de salas abertas (código e número de jogadores).</li>
+</ul>
+<h3>3.4 Registro da partida online</h3>
+<ul>
+  <li>Ao fim de cada partida online, o Firebase Cloud Firestore recebe um registro com: identificador da partida, versões do jogo e das regras, identificadores anônimos dos jogadores e do vencedor, horários e duração, número de turnos e ações, motivo do fim, tipo de fila (rápida ou por código), tempo de espera, tipo de conta (anônima ou e-mail — nunca o e-mail), se você era anfitrião ou convidado e dados de estabilidade (dessincronizações, quedas de conexão, latência).</li>
+  <li>O registro não inclui seu nome no jogo, seu e-mail nem as jogadas.</li>
+</ul>
+<h3>3.5 Baralhos para adversários "fantasma"</h3>
+<ul>
+  <li>Depois de algumas partidas online, a lista de cartas do baralho usado pode ser guardada de forma <strong>anônima</strong> (sem identificador do jogador) para montar adversários controlados pelo computador quando não há ninguém online.</li>
+</ul>
+<h3>3.6 Conexão direta com o outro jogador (P2P)</h3>
+<ul>
+  <li>A partida online liga os dois aparelhos diretamente (WebRTC). Para isso, o <strong>endereço IP</strong> do seu aparelho fica visível para o outro jogador e para os servidores que abrem a conexão (o servidor público de P2P do GDevelop e servidores STUN públicos).</li>
+  <li>Os dados trocados entre os aparelhos (jogadas, nome no jogo, Rei, reino e baralho escolhidos) são criptografados (DTLS).</li>
+</ul>
+
+<h3>3.7 Registro de partidas solo (contra o computador)</h3>
+<ul>
+  <li><strong>Uso:</strong> só para treinar a IA do jogo (os oponentes controlados pelo computador), apenas com dados criados dentro do jogo. Não é usado para treinar modelos de IA de terceiros, nem vendido ou compartilhado.</li>
+  <li><strong>Ligado por padrão</strong>; para desligar: <em>Configurações → "Enviar dados de partidas anônimos"</em>. Desligado, nada é enviado e os registros que esperavam envio no aparelho são apagados.</li>
+  <li>Ao fim de cada partida contra o computador (Partida Rápida, Reinos, Tutorial / Capítulo 0), inclusive quando você sai no meio, o Firebase Cloud Firestore recebe um registro com o seu identificador anônimo (3.1) e: versões do jogo e das regras; modo, reino, baralho e estilo / dificuldade do computador; as cartas e o poder de batalha (PB) do seu baralho, seu Rei e o Rei rival; resultado, motivo do fim, turnos, duração, se a partida foi abandonada e quem começou; por turno, quantas invocações, movimentos, ataques, habilidades, evoluções e cartas foram usadas e os pontos gastos; quais classes de peça eliminaram quais; quantas vezes o "Último Golpe" disparou; e seus ataques que perderam o combate, com os números e o motivo (elemento, bônus de defesa, ferimentos).</li>
+  <li>O registro não inclui seu nome no jogo, e-mail, localização nem identificador do aparelho. Sem internet, até 20 registros esperam no aparelho e são enviados depois; cada partida é gravada uma vez só.</li>
+</ul>
+
+<h2>4. Conta com e-mail (opcional)</h2>
+<ul>
+  <li>Se você criar uma conta, o Firebase Authentication guarda seu <strong>e-mail</strong> e uma versão protegida da senha. Nós não vemos sua senha.</li>
+  <li>Com a conta, seu <strong>progresso do jogo</strong> é salvo na nuvem (Firebase Realtime Database) para você recuperá-lo em outro aparelho.</li>
+  <li>Você pode sair da conta a qualquer momento no jogo.</li>
+</ul>
+
+<h2>5. Para que usamos os dados</h2>
+<ul>
+  <li>Fazer o modo Online funcionar (salas, conexão, quem venceu) e salvar seu progresso na nuvem, se você tiver conta.</li>
+  <li>Melhorar o jogo: equilíbrio das cartas, das classes, dos reinos e do computador, duração das partidas, estabilidade da conexão (registros de partidas online); treinar a IA do jogo (registros de partidas solo, seção 3.7).</li>
+  <li>Exibir os anúncios opcionais com recompensa.</li>
+</ul>
+
+<h2>6. Quem processa os dados</h2>
+<ul>
+  <li><strong>Google Firebase</strong> (Authentication, Realtime Database, Cloud Firestore), como processador em nosso nome. Os dados podem ficar em servidores do Google fora do Brasil.</li>
+  <li><strong>Google AdMob</strong>, para os anúncios (veja a seção 2).</li>
+  <li><strong>GDevelop</strong> (servidor público de P2P) e servidores STUN, só para abrir a conexão entre os aparelhos.</li>
+  <li><strong>O outro jogador</strong>, que vê seu nome no jogo e recebe as jogadas.</li>
+  <li><strong>Google Play</strong>, que distribui o app e pode coletar dados próprios (por exemplo, relatórios de falha).</li>
+</ul>
+<p>Política de privacidade do Google: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+<h2>7. Por quanto tempo guardamos</h2>
+<ul>
+  <li><strong>Salas:</strong> apagadas quando a sala fecha.</li>
+  <li><strong>Conta anônima:</strong> até você pedir a exclusão ou até 12 meses sem uso.</li>
+  <li><strong>Conta com e-mail e progresso na nuvem:</strong> até você pedir a exclusão.</li>
+  <li><strong>Registros de partidas online e baralhos anônimos:</strong> até 24 meses, para análise do equilíbrio do jogo.</li>
+  <li><strong>Registros de partidas solo:</strong> 12 meses, só para treinar a IA do jogo.</li>
+  <li><strong>Progresso no aparelho:</strong> apagado se você desinstalar o app ou limpar os dados dele.</li>
+</ul>
+
+<h2 id="excluir">8. Como excluir sua conta e seus dados</h2>
+<div class="box">
+<p>Envie um e-mail para <a href="mailto:skyduckstudio@gmail.com?subject=Duck%20Tactics%20-%20Excluir%20conta">skyduckstudio@gmail.com</a> com o assunto <strong>"Duck Tactics – Excluir conta"</strong>:</p>
+<ul>
+  <li><strong>Conta com e-mail:</strong> envie a partir do e-mail da conta. Apagamos a conta, o progresso salvo na nuvem e os registros de partidas ligados a ela em até 30 dias.</li>
+  <li><strong>Conta com e-mail, sem esperar:</strong> ou use Conta → Excluir conta no jogo (apaga na hora a conta e o progresso na nuvem; os registros de partidas ligados a ela, apagamos quando você pedir por e-mail).</li>
+  <li><strong>Conta anônima:</strong> como não sabemos quem você é, informe a data e a hora aproximadas em que jogou (online ou sozinho) e, se possível, o código da sala.</li>
+</ul>
+<p>Registros de partidas sem identificação e baralhos anônimos não podem ser ligados a você e podem ser mantidos pelo prazo da seção 7.</p>
+</div>
+
+<h2>9. Seus direitos (LGPD e leis semelhantes)</h2>
+<ul>
+  <li>Você pode pedir acesso, correção ou exclusão dos seus dados pelo contato acima.</li>
+  <li>Você também pode desligar o registro de partidas solo em Configurações e não usar o modo Online nem criar conta.</li>
+</ul>
+
+<h2>10. Crianças</h2>
+<ul>
+  <li>O jogo não é direcionado a menores de 13 anos e não coleta intencionalmente dados pessoais de crianças. Se você é responsável e acredita que uma criança nos enviou dados, fale conosco e nós os apagaremos.</li>
+</ul>
+
+<h2>11. Segurança</h2>
+<ul>
+  <li>As conexões com o Firebase usam HTTPS/WSS e a conexão entre jogadores usa DTLS. As regras do banco de dados limitam o que cada jogador pode ler e gravar.</li>
+</ul>
+
+<h2>12. Acesso antecipado</h2>
+<ul>
+  <li>Durante o acesso antecipado, as funções do jogo e esta política podem mudar. Mudanças relevantes serão informadas nesta página e nas notas da versão.</li>
+</ul>
+
+<h2>13. Contato</h2>
+<p>SkyDuckStudio (W. Reis) — <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
+</section>
+
+<!-- ======================= ENGLISH ======================= -->
+<section id="en" class="lang" lang="en">
+<h1>Privacy Policy</h1>
+<p class="meta">Last updated: December 4, 2026<br>
+Controller: SkyDuckStudio (W. Reis) · Contact: <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
+
+<h2>1. Summary</h2>
+<div class="box"><ul>
+  <li>Your progress is saved on your device. When you play alone against the computer (Quick Match, Kingdoms, Tutorial), the game sends, <strong>unless you turn it off</strong>, an <strong>anonymous record of each match</strong> used only to train the game's AI (section 3.7). You can turn it off in <em>Settings</em>.</li>
+  <li>The game shows <strong>optional rewarded video ads</strong> (Google AdMob), which you only watch if you want an extra hint.</li>
+  <li>When you use <strong>Online mode</strong>, the game connects to Google Firebase services and to the other player.</li>
+  <li>An email account is <strong>optional</strong>. We do not ask for your real name, phone number, location, contacts, photos or microphone.</li>
+  <li>There are no in-app purchases and we do not sell data.</li>
+</ul></div>
+
+<h2>2. Ads (Google AdMob)</h2>
+<ul>
+  <li>The game uses Google's ads SDK (AdMob). The only format is an optional <strong>rewarded video</strong>: after the free hint of a match, you can choose to watch a short video to get another hint. There are no banners and no forced full-screen ads.</li>
+  <li>The SDK starts when the game opens. To show and measure ads and to prevent fraud, Google may collect the device's <strong>advertising ID</strong>, IP address, device and app information (model, OS, language) and ad interactions.</li>
+  <li>Ads may be personalized according to Google's settings and your consent, where the law of your region requires it.</li>
+  <li>You can reset or delete your advertising ID in <em>Android Settings → Google → Ads</em>.</li>
+  <li>How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</li>
+</ul>
+
+<h2>3. Data in Online mode</h2>
+<h3>3.1 Anonymous identifier</h3>
+<ul>
+  <li>When you open Online (or when the game starts, while the solo match record of section 3.7 is on), the game creates an anonymous Firebase Authentication account: a random ID with no name and no email. It is used to join rooms and record matches.</li>
+</ul>
+<h3>3.2 In-game name</h3>
+<ul>
+  <li>The nickname you type (up to 24 characters; default "Pato"). The other player sees it. <strong>Don't use your real name</strong> if you don't want to.</li>
+</ul>
+<h3>3.3 Rooms and online quick match</h3>
+<ul>
+  <li>Room data is stored in Firebase Realtime Database and deleted when the room closes: room code, players' anonymous IDs, the host's name, a technical connection ID and technical timestamps.</li>
+  <li>In online quick match, while you wait for an opponent, your room appears in a list of open rooms (code and number of players).</li>
+</ul>
+<h3>3.4 Online match record</h3>
+<ul>
+  <li>At the end of each online match, Firebase Cloud Firestore receives a record with: match ID, game and rules versions, the players' and winner's anonymous IDs, times and duration, number of turns and actions, end reason, queue type (quick or code), wait time, account kind (anonymous or email — never the email itself), whether you were host or guest, and stability data (desyncs, connection drops, latency).</li>
+  <li>The record does not include your in-game name, your email or the moves.</li>
+</ul>
+<h3>3.5 Decks for "ghost" opponents</h3>
+<ul>
+  <li>After some online matches, the card list of the deck you used may be stored <strong>anonymously</strong> (with no player ID) to build computer-controlled opponents when nobody is online.</li>
+</ul>
+<h3>3.6 Direct connection to the other player (P2P)</h3>
+<ul>
+  <li>Online matches connect the two devices directly (WebRTC). Your device's <strong>IP address</strong> is therefore visible to the other player and to the servers that set up the connection (GDevelop's public P2P server and public STUN servers).</li>
+  <li>Data exchanged between the devices (moves, in-game name, chosen King, kingdom and deck) is encrypted (DTLS).</li>
+</ul>
+
+<h3>3.7 Solo match record (against the computer)</h3>
+<ul>
+  <li><strong>Use:</strong> only to train the game's AI (the computer-controlled opponents), using only data created inside the game. It is not used to train third-party AI models, and it is not sold or shared.</li>
+  <li><strong>On by default</strong>; to turn it off: <em>Settings → "Send anonymous match data"</em>. When it is off, nothing is sent and the records waiting on the device are deleted.</li>
+  <li>At the end of each match against the computer (Quick Match, Kingdoms, Tutorial / Chapter 0), also when you leave it early, Firebase Cloud Firestore receives a record with your anonymous ID (3.1) and: the game and rules versions; the mode, kingdom, the computer's deck and play style / difficulty; the cards and battle power (PB) of your deck, your King and the rival King; the result, why it ended, turns, duration, whether it was abandoned and who started; per turn, how many summons, moves, attacks, abilities, evolutions and cards were used and the points spent; which piece classes eliminated which; how often "Último Golpe" (Last Strike) triggered; and your attacks that lost the combat, with the numbers and the reason (element, defence bonus, wounds).</li>
+  <li>The record does not include your in-game name, email, location or any device identifier. Offline, up to 20 records wait on the device and are sent later; each match is stored only once.</li>
+</ul>
+
+<h2>4. Email account (optional)</h2>
+<ul>
+  <li>If you create an account, Firebase Authentication stores your <strong>email address</strong> and a protected form of your password. We never see your password.</li>
+  <li>With an account, your <strong>game progress</strong> is saved in the cloud (Firebase Realtime Database) so you can restore it on another device.</li>
+  <li>You can sign out at any time in the game.</li>
+</ul>
+
+<h2>5. Why we use data</h2>
+<ul>
+  <li>To run Online mode (rooms, connection, who won) and to save your progress in the cloud if you have an account.</li>
+  <li>To improve the game: the balance of cards, classes, kingdoms and the computer, match length, connection stability (online match records); training the game's AI (solo match records, section 3.7).</li>
+  <li>To show the optional rewarded ads.</li>
+</ul>
+
+<h2>6. Who processes the data</h2>
+<ul>
+  <li><strong>Google Firebase</strong> (Authentication, Realtime Database, Cloud Firestore), as a processor on our behalf. Data may be stored on Google servers outside your country.</li>
+  <li><strong>Google AdMob</strong>, for ads (see section 2).</li>
+  <li><strong>GDevelop</strong> (public P2P server) and STUN servers, only to open the connection between devices.</li>
+  <li><strong>The other player</strong>, who sees your in-game name and receives the moves.</li>
+  <li><strong>Google Play</strong>, which distributes the app and may collect its own data (for example, crash reports).</li>
+</ul>
+<p>Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+<h2>7. Retention</h2>
+<ul>
+  <li><strong>Rooms:</strong> deleted when the room closes.</li>
+  <li><strong>Anonymous account:</strong> until you ask for deletion or after 12 months without use.</li>
+  <li><strong>Email account and cloud progress:</strong> until you ask for deletion.</li>
+  <li><strong>Online match records and anonymous decks:</strong> up to 24 months, for game balance analysis.</li>
+  <li><strong>Solo match records:</strong> 12 months, only to train the game's AI.</li>
+  <li><strong>On-device progress:</strong> removed if you uninstall the app or clear its data.</li>
+</ul>
+
+<h2 id="delete">8. How to delete your account and data</h2>
+<div class="box">
+<p>Email <a href="mailto:skyduckstudio@gmail.com?subject=Duck%20Tactics%20-%20Delete%20account">skyduckstudio@gmail.com</a> with the subject <strong>"Duck Tactics – Delete account"</strong>:</p>
+<ul>
+  <li><strong>Email account:</strong> write from the account's email address. We delete the account, the cloud progress and the match records linked to it within 30 days.</li>
+  <li><strong>Email account, right away:</strong> or use Account → Delete account in the game (it deletes the account and the cloud progress at once; the match records linked to it are deleted when you ask by email).</li>
+  <li><strong>Anonymous account:</strong> since we don't know who you are, tell us the approximate date and time you played (online or alone) and, if possible, the room code.</li>
+</ul>
+<p>Unlinked match records and anonymous decks cannot be tied to you and may be kept for the period in section 7.</p>
+</div>
+
+<h2>9. Your rights (GDPR, LGPD and similar laws)</h2>
+<ul>
+  <li>You can ask for access, correction or deletion of your data through the contact above.</li>
+  <li>You can also turn off the solo match record in Settings and not use Online mode or create an account.</li>
+</ul>
+
+<h2>10. Children</h2>
+<ul>
+  <li>The game is not directed to children under 13 and does not knowingly collect personal data from children. If you are a parent or guardian and believe a child sent us data, contact us and we will delete it.</li>
+</ul>
+
+<h2>11. Security</h2>
+<ul>
+  <li>Connections to Firebase use HTTPS/WSS and the player-to-player connection uses DTLS. Database rules limit what each player can read and write.</li>
+</ul>
+
+<h2>12. Early access</h2>
+<ul>
+  <li>During early access, game features and this policy may change. Relevant changes will be announced on this page and in the release notes.</li>
+</ul>
+
+<h2>13. Contact</h2>
+<p>SkyDuckStudio (W. Reis) — <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
+</section>
+
+<footer>© 2026 SkyDuckStudio</footer>
+</main>
+</body>
+</html>

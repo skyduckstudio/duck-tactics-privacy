@@ -1,0 +1,21 @@
+# duck-tactics-privacy
+
+Política de privacidade do **Duck Tactics** (pt-BR + English) e instruções de exclusão de conta:
+https://skyduckstudio.github.io/duck-tactics-privacy/
+
+| Âncora | Conteúdo |
+|---|---|
+| `#pt` / `#en` | Política em português / inglês |
+| `#excluir` / `#delete` | Como excluir a conta e os dados (link exigido pela Google Play) |
+
+**Endereço fixo**: está na Google Play (Política de privacidade e Exclusão de dados), no AdMob e no app
+(`data/ea.json` → `privacyUrl`). Não renomear o repositório nem mudar as âncoras.
+
+Ao mudar o que o app coleta: atualizar as duas línguas, a data de "Última atualização" e a linha no histórico
+abaixo. A mesma mudança vale para a seção "Segurança dos dados" na Play Console.
+
+## Histórico
+| Data | Versão do app | O que mudou |
+|---|---|---|
+| 2026-12-06 | 0.41.0 | Baú bônus, limites de vídeos, +10 moedas no "Quero ajudar" |
+| 2026-12-09 | 0.42.3 | Progresso/moedas no servidor para todos, pacotes de moedas, reembolsos, antifraude e decisões automáticas (art. 20), Jornal, exclusão no servidor (eraseMyData) com recibos desvinculados por 5 anos, prazos (2 anos sem uso, 12/24 meses), base legal, art. 33, direitos art. 18, ANPD, encarregado, App Check só monitora |

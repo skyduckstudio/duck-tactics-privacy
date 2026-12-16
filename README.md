@@ -19,3 +19,4 @@ abaixo. A mesma mudança vale para a seção "Segurança dos dados" na Play Cons
 |---|---|---|
 | 2026-12-06 | 0.41.0 | Baú bônus, limites de vídeos, +10 moedas no "Quero ajudar" |
 | 2026-12-09 | 0.42.3 | Progresso/moedas no servidor para todos, pacotes de moedas, reembolsos, antifraude e decisões automáticas (art. 20), Jornal, exclusão no servidor (eraseMyData) com recibos desvinculados por 5 anos, prazos (2 anos sem uso, 12/24 meses), base legal, art. 33, direitos art. 18, ANPD, encarregado, App Check só monitora |
+| 2026-12-16 | 0.45.0 | Histórico no aparelho (30 online + 30 contra bots) e download pelo jogador; jogadas no registro solo; 30 partidas solo por jogador no servidor; cópia do estúdio sem identificador |

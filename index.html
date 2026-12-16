@@ -41,7 +41,7 @@
 <!-- ======================= PORTUGUÊS ======================= -->
 <section id="pt" lang="pt-BR">
 <h1>Política de Privacidade</h1>
-<p class="meta">Última atualização: 13 de dezembro de 2026<br>
+<p class="meta">Última atualização: 16 de dezembro de 2026<br>
 Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Resumo</h2>
@@ -138,8 +138,8 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 </ul>
 <h3>3.7 Registro de partidas solo (contra o computador)</h3>
 <ul>
-  <li><strong>Uso:</strong> só treinar a IA do jogo (os oponentes controlados pelo computador), apenas com dados criados dentro do jogo. Não é usado para treinar modelos de IA de terceiros, nem vendido ou compartilhado.</li>
-  <li><strong>Ligado por padrão.</strong> Para desligar: <em>Configurações → "Enviar dados de partidas anônimos"</em>. Desligado, nada é enviado e os registros que esperavam envio no aparelho são apagados. Apesar do nome do botão, o registro fica ligado ao seu identificador aleatório (3.1). Ele não leva nome, e-mail nem localização.</li>
+  <li><strong>Uso:</strong> treinar a IA do jogo (os oponentes controlados pelo computador) e entender como as partidas se desenrolam, para equilibrar o jogo, apenas com dados criados dentro do jogo. Não é usado para treinar modelos de IA de terceiros, nem vendido ou compartilhado.</li>
+  <li><strong>Ligado por padrão.</strong> Para desligar: <em>Ajustes → "Enviar dados anônimos"</em>. Desligado, nada é enviado e os registros que esperavam envio no aparelho são apagados. Apesar do nome do botão, o registro fica ligado ao seu identificador aleatório (3.1). Ele não leva nome, e-mail nem localização.</li>
   <li>Ao fim de cada partida contra o computador, inclusive quando você sai no meio, o Firebase Cloud Firestore recebe um registro com o seu identificador (3.1) e:
     <ul>
       <li>versões do jogo e das regras;</li>
@@ -149,9 +149,18 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
       <li>por turno, a contagem de ações e os pontos gastos;</li>
       <li>quais classes de peça eliminaram quais;</li>
       <li>quantas vezes o "Último Golpe" disparou;</li>
-      <li>seus ataques que perderam o combate, com os números e o motivo.</li>
+      <li>seus ataques que perderam o combate, com os números e o motivo;</li>
+      <li>a partir da versão 0.45.0, <strong>as jogadas da partida</strong>: a posição inicial e cada ação, sua e do computador.</li>
     </ul></li>
   <li>Sem internet, até 20 registros esperam no aparelho e são enviados depois. Cada partida é gravada uma vez só.</li>
+  <li><strong>Limite por jogador:</strong> o servidor guarda as suas 30 partidas solo mais recentes. As que passam disso são apagadas do servidor depois de 7 dias, em geral no dia seguinte.</li>
+  <li><strong>Cópia sem identificador:</strong> antes disso, copiamos os registros para um computador do estúdio <strong>sem o seu identificador, sem o código da partida, sem apelidos e sem a hora exata</strong> (só o dia). Depois que o registro sai do servidor, não temos como ligar essa cópia a você; por isso ela fica sem prazo e a exclusão da conta não a alcança.</li>
+</ul>
+<h3>3.7.1 Histórico de partidas no aparelho</h3>
+<ul>
+  <li>O jogo guarda <strong>no seu aparelho</strong> as últimas 30 partidas online e as últimas 30 contra o computador: data, adversário (nas partidas online, o apelido dele), resultado, os dois baralhos e as jogadas. Serve para você rever a partida. As jogadas das partidas online não são enviadas a nós.</li>
+  <li>Você pode <strong>baixar</strong> as partidas num arquivo, para guardar quantas quiser. O jogo abre uma página nossa no navegador, que monta o arquivo ali mesmo. As partidas vão no fim do endereço (depois do "#"), parte que o navegador não envia ao servidor; o endereço pode ficar no histórico do seu navegador. O arquivo é seu: se você o compartilhar, quem receber vê os apelidos e as jogadas.</li>
+  <li>O histórico é apagado com "Apagar meus dados" ou "Excluir conta", ao limpar os dados do app ou ao desinstalar. Arquivos que você baixou continuam com você.</li>
 </ul>
 <h3>3.8 Integridade do app (Firebase App Check e Play Integrity)</h3>
 <ul>
@@ -309,7 +318,7 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 <tr><td>Comprovantes de compra (seção 5.2)</td><td>Enquanto a conta existir; depois da exclusão, <strong>5 anos</strong>, desligados da conta</td><td>Obrigação legal e exercício regular de direitos (art. 7º, II e VI; CDC art. 27)</td></tr>
 <tr><td>Registro antifraude (seção 6)</td><td>Enquanto a conta existir (últimos 20 eventos); depois da exclusão, só a pontuação e as contagens, por <strong>5 anos</strong>, desligadas da conta</td><td>Legítimo interesse e exercício regular de direitos (art. 7º, IX e VI)</td></tr>
 <tr><td>Marca de "conta excluída" (hash do identificador, sem outros dados)</td><td></td><td>Legítimo interesse: impedir que o progresso apagado seja importado de novo</td></tr>
-<tr><td>Registros de partidas solo (3.7)</td><td>12 meses</td><td>Legítimo interesse, com opção de desligar</td></tr>
+<tr><td>Registros de partidas solo (3.7)</td><td>As 30 mais recentes de cada jogador, por até 12 meses; a cópia sem identificador, sem prazo</td><td>Legítimo interesse, com opção de desligar</td></tr>
 <tr><td>Registros de partidas online (3.4)</td><td>24 meses</td><td>Legítimo interesse (equilíbrio e estabilidade do jogo)</td></tr>
 <tr><td>Baralhos sem identificador (3.5)</td><td>60 dias</td><td>Sem identificador</td></tr>
 <tr><td>Relatórios automáticos e "Reportar problema" (seção 7)</td><td>90 dias</td><td>Legítimo interesse (corrigir falhas)</td></tr>
@@ -420,7 +429,7 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 <!-- ======================= ENGLISH ======================= -->
 <section id="en" class="lang" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: December 13, 2026<br>
+<p class="meta">Last updated: December 16, 2026<br>
 Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Summary</h2>
@@ -517,8 +526,8 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
 </ul>
 <h3>3.7 Solo match record (against the computer)</h3>
 <ul>
-  <li><strong>Use:</strong> only to train the game's AI (the computer-controlled opponents), using only data created inside the game. It is not used to train third-party AI models, and it is not sold or shared.</li>
-  <li><strong>On by default.</strong> To turn it off: <em>Settings → "Send anonymous match data"</em>. When it is off, nothing is sent and the records waiting on the device are deleted. Despite the button's name, the record is linked to your random ID (3.1). It contains no name, email or location.</li>
+  <li><strong>Use:</strong> to train the game's AI (the computer-controlled opponents) and to understand how matches play out, so we can balance the game, using only data created inside the game. It is not used to train third-party AI models, and it is not sold or shared.</li>
+  <li><strong>On by default.</strong> To turn it off: <em>Settings → "Send anonymous data"</em>. When it is off, nothing is sent and the records waiting on the device are deleted. Despite the button's name, the record is linked to your random ID (3.1). It contains no name, email or location.</li>
   <li>At the end of each match against the computer, including when you leave early, Firebase Cloud Firestore receives a record with your ID (3.1) and:
     <ul>
       <li>the game and rules versions;</li>
@@ -528,9 +537,18 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
       <li>per turn, the action counts and the points spent;</li>
       <li>which piece classes eliminated which;</li>
       <li>how often "Último Golpe" triggered;</li>
-      <li>your attacks that lost the combat, with the numbers and the reason.</li>
+      <li>your attacks that lost the combat, with the numbers and the reason;</li>
+      <li>from version 0.45.0, <strong>the moves of the match</strong>: the starting position and every action, yours and the computer's.</li>
     </ul></li>
   <li>Offline, up to 20 records wait on the device and are sent later. Each match is stored only once.</li>
+  <li><strong>Limit per player:</strong> the server keeps your 30 most recent solo matches. The ones past that are deleted from the server after 7 days, usually on the following day.</li>
+  <li><strong>Copy without the ID:</strong> before that, we copy the records to a studio computer <strong>without your ID, the match code, nicknames or the exact time</strong> (only the day). Once the record leaves the server, we have no way to link that copy to you, so it has no time limit and account deletion does not reach it.</li>
+</ul>
+<h3>3.7.1 Match history on the device</h3>
+<ul>
+  <li>The game keeps <strong>on your device</strong> your last 30 online matches and your last 30 against the computer: date, opponent (in online matches, their nickname), result, both decks and the moves. It lets you watch the match again. The moves of online matches are not sent to us.</li>
+  <li>You can <strong>download</strong> the matches to a file, to keep as many as you like. The game opens a page of ours in the browser, which builds the file right there. The matches travel at the end of the address (after the "#"), a part the browser does not send to the server; the address may stay in your browser history. The file is yours: if you share it, whoever gets it sees the nicknames and the moves.</li>
+  <li>The history is deleted with "Erase my data" or "Delete account", when you clear the app's data or when you uninstall. Files you downloaded stay with you.</li>
 </ul>
 <h3>3.8 App integrity (Firebase App Check and Play Integrity)</h3>
 <ul>
@@ -688,7 +706,7 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
 <tr><td>Purchase receipts (section 5.2)</td><td>While the account exists; after deletion, <strong>5 years</strong>, detached from the account</td><td>Legal obligation and the exercise of legal claims (LGPD art. 7, II and VI; Brazilian Consumer Code art. 27)</td></tr>
 <tr><td>Anti-fraud record (section 6)</td><td>While the account exists (last 20 events); after deletion, only the score and counts, for <strong>5 years</strong>, detached from the account</td><td>Legitimate interest and the exercise of legal claims</td></tr>
 <tr><td>"Erased account" marker (a hash of the ID, nothing else)</td><td></td><td>Legitimate interest: stop erased progress from being imported again</td></tr>
-<tr><td>Solo match records (3.7)</td><td>12 months</td><td>Legitimate interest, with opt-out</td></tr>
+<tr><td>Solo match records (3.7)</td><td>The 30 most recent of each player, for up to 12 months; the copy without the ID, no limit</td><td>Legitimate interest, with opt-out</td></tr>
 <tr><td>Online match records (3.4)</td><td>24 months</td><td>Legitimate interest (game balance and stability)</td></tr>
 <tr><td>Decks with no identifier (3.5)</td><td>60 days</td><td>No identifier</td></tr>
 <tr><td>Automatic reports and "Report a problem" (section 7)</td><td>90 days</td><td>Legitimate interest (fixing failures)</td></tr>

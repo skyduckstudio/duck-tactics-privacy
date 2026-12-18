@@ -41,7 +41,7 @@
 <!-- ======================= PORTUGUÊS ======================= -->
 <section id="pt" lang="pt-BR">
 <h1>Política de Privacidade</h1>
-<p class="meta">Última atualização: 16 de dezembro de 2026<br>
+<p class="meta">Última atualização: 18 de dezembro de 2026<br>
 Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Resumo</h2>
@@ -70,7 +70,7 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
           <li>O "Baú bônus" paga de novo as moedas de uma partida solo.</li>
           <li>"Moedas grátis", na Loja, dá +25 moedas.</li>
         </ul>
-        Os vídeos têm limite por dia e um intervalo mínimo entre eles. Esses contadores ficam no seu save. As moedas ganhas com vídeos também são contadas no servidor, que aplica o limite diário (seção 4).</li>
+        Os vídeos têm limite por dia e um intervalo mínimo entre eles. Esses contadores ficam no seu save. As moedas ganhas com vídeos também são contadas no servidor, que aplica o limite diário (seção 4). Em cada vídeo, o jogo envia ao Google o seu identificador aleatório (3.1) e um código do vídeo, para o servidor confirmar o prêmio.</li>
     </ul></li>
   <li><strong>Consentimento (seção 2.1).</strong> O SDK de anúncios só é iniciado depois da etapa de consentimento. Para exibir e medir anúncios e evitar fraudes, o Google pode coletar:
     <ul>
@@ -107,13 +107,15 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 </ul>
 <h3>3.2 Nome no jogo</h3>
 <ul>
-  <li>É o apelido que você digita (até 24 caracteres; o padrão é "Pato"). O outro jogador o vê, e ele aparece nos seus comentários do Jornal. <strong>Não use seu nome real</strong> se não quiser.</li>
+  <li>É o apelido que você digita (3 a 16 caracteres; o padrão é "Pato"). O outro jogador o vê, e ele aparece nos seus comentários do Jornal. <strong>Não use seu nome real</strong> se não quiser.</li>
 </ul>
 <h3>3.3 Salas e partida rápida online</h3>
 <ul>
   <li>Os dados da sala ficam no Firebase Realtime Database: código da sala, identificadores dos jogadores, nome do anfitrião, um identificador técnico da conexão e horários técnicos.</li>
   <li>Eles são apagados quando a sala fecha. Uma sala abandonada é apagada pela limpeza automática depois de 1 hora sem sinal.</li>
   <li>Na partida rápida online, enquanto você espera um adversário, a sala aparece numa lista de salas abertas (código e número de jogadores).</li>
+  <li><strong>Chat da sala com amigos:</strong> as mensagens vão direto de um aparelho para o outro, criptografadas (seção 3.6). Nós não as recebemos nem guardamos, e elas somem quando você sai da sala. O jogo esconde links, e-mails, números longos e palavrões, mas <strong>não escreva dados pessoais</strong>.</li>
+  <li><strong>"Denunciar" no chat:</strong> só quando você toca e confirma. O jogo envia ao Firebase Cloud Firestore as últimas 20 linhas da conversa, com os nomes no jogo e os identificadores dos dois jogadores, a versão e a plataforma. Usamos isso só para analisar a denúncia, e apagamos em 90 dias.</li>
 </ul>
 <h3>3.4 Registro da partida online</h3>
 <ul>
@@ -134,12 +136,12 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 <h3>3.6 Conexão direta com o outro jogador (P2P)</h3>
 <ul>
   <li>A partida online liga os dois aparelhos diretamente (WebRTC). Por isso, o <strong>endereço IP</strong> do seu aparelho fica visível para o outro jogador e para os servidores que abrem a conexão: o servidor público de P2P do GDevelop e servidores STUN públicos.</li>
-  <li>Os dados trocados entre os aparelhos são criptografados (DTLS): jogadas, nome no jogo, Rei, reino, baralho escolhido e, se você for Apoiador, o nível e o número de meses do seu broche.</li>
+  <li>Os dados trocados entre os aparelhos são criptografados (DTLS): jogadas, mensagens do chat da sala, nome no jogo, Rei, reino, baralho escolhido e, se você for Apoiador, o nível e o número de meses do seu broche.</li>
 </ul>
 <h3>3.7 Registro de partidas solo (contra o computador)</h3>
 <ul>
   <li><strong>Uso:</strong> treinar a IA do jogo (os oponentes controlados pelo computador) e entender como as partidas se desenrolam, para equilibrar o jogo, apenas com dados criados dentro do jogo. Não é usado para treinar modelos de IA de terceiros, nem vendido ou compartilhado.</li>
-  <li><strong>Ligado por padrão.</strong> Para desligar: <em>Ajustes → "Enviar dados anônimos"</em>. Desligado, nada é enviado e os registros que esperavam envio no aparelho são apagados. Apesar do nome do botão, o registro fica ligado ao seu identificador aleatório (3.1). Ele não leva nome, e-mail nem localização.</li>
+  <li><strong>Ligado por padrão.</strong> Para desligar: <em>Ajustes → "Enviar minhas partidas"</em> (até a versão 0.44, "Enviar dados anônimos"). Desligado, nada é enviado e os registros que esperavam envio no aparelho são apagados. O registro fica ligado ao seu identificador aleatório (3.1). Ele não leva nome, e-mail nem localização.</li>
   <li>Ao fim de cada partida contra o computador, inclusive quando você sai no meio, o Firebase Cloud Firestore recebe um registro com o seu identificador (3.1) e:
     <ul>
       <li>versões do jogo e das regras;</li>
@@ -153,7 +155,7 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
       <li>a partir da versão 0.45.0, <strong>as jogadas da partida</strong>: a posição inicial e cada ação, sua e do computador.</li>
     </ul></li>
   <li>Sem internet, até 20 registros esperam no aparelho e são enviados depois. Cada partida é gravada uma vez só.</li>
-  <li><strong>Limite por jogador:</strong> o servidor guarda as suas 30 partidas solo mais recentes. As que passam disso são apagadas do servidor depois de 7 dias, em geral no dia seguinte.</li>
+  <li><strong>Limite por jogador:</strong> a partir de 23/12/2026, o servidor guarda as suas 30 partidas solo mais recentes. As que passam disso são apagadas do servidor depois de 7 dias, em geral no dia seguinte.</li>
   <li><strong>Cópia sem identificador:</strong> antes disso, copiamos os registros para um computador do estúdio <strong>sem o seu identificador, sem o código da partida, sem apelidos e sem a hora exata</strong> (só o dia). Depois que o registro sai do servidor, não temos como ligar essa cópia a você; por isso ela fica sem prazo e a exclusão da conta não a alcança.</li>
 </ul>
 <h3>3.7.1 Histórico de partidas no aparelho</h3>
@@ -195,7 +197,6 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
       <li>garantir que o que você comprou chegue e não se perca entre aparelhos.</li>
     </ul></li>
   <li>A lista de ações da partida é <strong>processada e descartada</strong>; não a guardamos.</li>
-  <li><strong>Saves antigos:</strong> contas criadas antes de 14/12/2026 enviam o progresso do aparelho uma vez, para ele ser trazido ao servidor. As moedas trazidas têm um limite.</li>
   <li><strong>Conta com e-mail ou Google:</strong> além disso, uma cópia do save é guardada na nuvem para você recuperar o progresso em outro aparelho (seção 8).</li>
 </ul>
 
@@ -317,18 +318,19 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 <tr><td>Conta de login (e-mail, dados do perfil Google)</td><td>Até você excluir a conta no jogo ou pedir por e-mail</td><td>Execução do contrato</td></tr>
 <tr><td>Comprovantes de compra (seção 5.2)</td><td>Enquanto a conta existir; depois da exclusão, <strong>5 anos</strong>, desligados da conta</td><td>Obrigação legal e exercício regular de direitos (art. 7º, II e VI; CDC art. 27)</td></tr>
 <tr><td>Registro antifraude (seção 6)</td><td>Enquanto a conta existir (últimos 20 eventos); depois da exclusão, só a pontuação e as contagens, por <strong>5 anos</strong>, desligadas da conta</td><td>Legítimo interesse e exercício regular de direitos (art. 7º, IX e VI)</td></tr>
-<tr><td>Marca de "conta excluída" (hash do identificador, sem outros dados)</td><td></td><td>Legítimo interesse: impedir que o progresso apagado seja importado de novo</td></tr>
+<tr><td>Marca de "conta excluída" (hash do identificador, sem outros dados)</td><td><strong>5 anos</strong></td><td>Legítimo interesse: impedir que o progresso apagado seja importado de novo</td></tr>
 <tr><td>Registros de partidas solo (3.7)</td><td>As 30 mais recentes de cada jogador, por até 12 meses; a cópia sem identificador, sem prazo</td><td>Legítimo interesse, com opção de desligar</td></tr>
 <tr><td>Registros de partidas online (3.4)</td><td>24 meses</td><td>Legítimo interesse (equilíbrio e estabilidade do jogo)</td></tr>
 <tr><td>Baralhos sem identificador (3.5)</td><td>60 dias</td><td>Sem identificador</td></tr>
 <tr><td>Relatórios automáticos e "Reportar problema" (seção 7)</td><td>90 dias</td><td>Legítimo interesse (corrigir falhas)</td></tr>
+<tr><td>Denúncias do chat da sala (3.3)</td><td>90 dias</td><td>Legítimo interesse (segurança dos jogadores)</td></tr>
 <tr><td>Comentários do Jornal e denúncias</td><td>180 dias</td><td>Execução do contrato / legítimo interesse</td></tr>
-<tr><td>Códigos promocionais (hash do e-mail, uso)</td><td></td><td>Execução do contrato</td></tr>
+<tr><td>Códigos promocionais (hash do e-mail, uso)</td><td>Sem prazo automático; apagamos a pedido (seção 11)</td><td>Execução do contrato</td></tr>
 <tr><td>Salas online</td><td>Até a sala fechar; no máximo 1 hora sem sinal</td><td>Execução do contrato</td></tr>
 <tr><td>Registro temporário de login pelo navegador</td><td>Minutos; no máximo até o dia seguinte</td><td>Execução do contrato</td></tr>
 <tr><td>Contadores de limite de uso do servidor</td><td>O dia corrente (apagados no dia seguinte)</td><td>Legítimo interesse (segurança e custo)</td></tr>
 <tr><td>Contadores de tentativas (códigos, relatórios de trapaça)</td><td>Até a exclusão da conta</td><td>Legítimo interesse</td></tr>
-<tr><td>Registros técnicos dos servidores</td><td></td><td>Legítimo interesse</td></tr>
+<tr><td>Registros técnicos dos servidores</td><td>Prazo padrão do Google Cloud (30 dias)</td><td>Legítimo interesse</td></tr>
 <tr><td>Save e registro técnico no aparelho</td><td>Até você desinstalar o app, limpar os dados ou usar "Apagar meus dados"</td><td>—</td></tr>
 </tbody></table></div>
 <h3>10.1 Contas sem uso</h3>
@@ -336,25 +338,24 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
   <li>Se o progresso de uma conta não for sincronizado com o servidor por <strong>12 meses</strong>, os dados de jogo dessa conta são apagados automaticamente, como numa exclusão pedida por você (seção 11). Isso vale só para contas de convidado sem compras; contas com e-mail ou Google e contas com compras ou assinatura Apoiador ficam até você pedir a exclusão.</li>
   <li>Os dados apagados incluem: progresso, moedas (inclusive as compradas), meses de Apoiador, cópia na nuvem, relatórios e comentários.</li>
   <li>A compra "Remover anúncios" volta com "Restaurar compra" na mesma conta Google Play.</li>
-  <li></li>
 </ul>
 
 <h2 id="excluir">11. Como excluir sua conta e seus dados</h2>
 <div class="box">
 <p><strong>No jogo, na hora</strong> (Configurações → Conta; precisa de internet):</p>
 <ul>
-  <li><strong>Conta com e-mail ou Google — "Excluir conta":</strong> apaga a conta de login, a cópia na nuvem, o progresso e as moedas no servidor, o registro antifraude, os registros das suas partidas solo, os seus relatórios técnicos, os seus comentários e denúncias no Jornal, o progresso guardado neste aparelho e os registros que esperavam envio. Nos registros de partidas online, o seu identificador é trocado por um código irreversível. O jogo volta como um convidado novo; só o idioma escolhido fica.</li>
+  <li><strong>Conta com e-mail ou Google — "Excluir conta":</strong> apaga a conta de login, a cópia na nuvem, o progresso e as moedas no servidor, o registro antifraude, os registros das suas partidas solo, os seus relatórios técnicos, os seus comentários e denúncias no Jornal, o progresso guardado neste aparelho e os registros que esperavam envio. Nos registros de partidas online, o seu identificador é trocado por um código irreversível. O jogo volta como um convidado novo; só ficam o idioma escolhido e a sua escolha de enviar ou não as partidas.</li>
   <li><strong>Sem conta (convidado) — "Apagar meus dados":</strong> apaga os mesmos dados ligados ao seu identificador de convidado e troca esse identificador por um novo.</li>
   <li>Sem internet, nada é apagado pela metade: o jogo pede para tentar mais tarde.</li>
   <li><strong>Sessões anteriores como convidado:</strong> quando um convidado entra numa conta que já existe ou sai da conta, o jogo apaga antes os registros de partidas solo desse convidado, se estiver com internet. Se não estiver, esses registros podem ser apagados a pedido, por e-mail (abaixo), ou saem sozinhos no prazo da seção 10.</li>
 </ul>
 <p><strong>O que fica depois da exclusão, e por quê:</strong></p>
 <ul>
-  <li><strong>Comprovantes de compra, por 5 anos:</strong> número do pedido, produto, data, moedas e reembolso. Nas assinaturas, também o recibo. Ficam desligados da sua conta: o identificador é trocado por um código irreversível. Servem para cumprir obrigações fiscais e de defesa do consumidor e para nos defendermos em disputas de pagamento. Como o número do pedido existe também no Google Play, esses dados são <strong>pseudonimizados, não anônimos</strong>.</li>
+  <li><strong>Comprovantes de compra, por 5 anos:</strong> número do pedido, produto, data, moedas e reembolso. Ficam desligados da sua conta: o identificador é trocado por um código irreversível. Servem para cumprir obrigações fiscais e de defesa do consumidor e para nos defendermos em disputas de pagamento. Como o número do pedido existe também no Google Play, esses dados são <strong>pseudonimizados, não anônimos</strong>.</li>
   <li><strong>Resumo antifraude, pelo mesmo prazo:</strong> só a pontuação e as contagens por motivo, desligados da conta da mesma forma.</li>
   <li><strong>Marca de conta excluída:</strong> só o código irreversível, para o progresso apagado não ser importado de novo.</li>
   <li>Se você comprou "Remover anúncios" e usar "Restaurar compra" com a mesma conta Google Play, o comprovante dessa compra é ligado de novo à sua conta nova. Moedas não são entregues de novo.</li>
-  <li><strong>Códigos promocionais já usados:</strong> o registro de uso (hash do e-mail e identificador) hoje não é apagado na exclusão. Apagamos a pedido.</li>
+  <li><strong>Códigos promocionais já usados:</strong> o registro de uso fica: o seu identificador é trocado por um código irreversível e o hash do e-mail continua guardado. Apagamos a pedido.</li>
   <li>O registro de partida online do outro jogador continua existindo, sem o seu identificador.</li>
 </ul>
 <p><strong>Por e-mail</strong> para <a href="mailto:skyduckstudio@gmail.com?subject=Duck%20Tactics%20-%20Excluir%20conta">skyduckstudio@gmail.com</a>, com o assunto <strong>"Duck Tactics – Excluir conta"</strong>:</p>
@@ -429,7 +430,7 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 <!-- ======================= ENGLISH ======================= -->
 <section id="en" class="lang" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: December 16, 2026<br>
+<p class="meta">Last updated: December 18, 2026<br>
 Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Summary</h2>
@@ -458,7 +459,7 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
           <li>The "Bonus chest" pays the coins of a solo match again.</li>
           <li>"Free coins" in the Shop gives +25 coins.</li>
         </ul>
-        Videos have a daily limit and a minimum gap between them. These counters are kept in your save. Coins earned from videos are also counted on the server, which applies the daily limit (section 4).</li>
+        Videos have a daily limit and a minimum gap between them. These counters are kept in your save. Coins earned from videos are also counted on the server, which applies the daily limit (section 4). For each video, the game sends Google your random ID (3.1) and a code for the video, so the server can confirm the reward.</li>
     </ul></li>
   <li><strong>Consent (section 2.1).</strong> The ads SDK starts only after the consent step. To show and measure ads and to prevent fraud, Google may collect:
     <ul>
@@ -495,13 +496,15 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
 </ul>
 <h3>3.2 In-game name</h3>
 <ul>
-  <li>The nickname you type (up to 24 characters; default "Pato"). The other player sees it, and it is shown with your Journal comments. <strong>Don't use your real name</strong> if you don't want to.</li>
+  <li>The nickname you type (3 to 16 characters; default "Pato"). The other player sees it, and it is shown with your Journal comments. <strong>Don't use your real name</strong> if you don't want to.</li>
 </ul>
 <h3>3.3 Rooms and online quick match</h3>
 <ul>
   <li>Room data is stored in Firebase Realtime Database: the room code, the players' IDs, the host's name, a technical connection ID and technical timestamps.</li>
   <li>It is deleted when the room closes. An abandoned room is removed by the automatic cleanup after 1 hour with no signal.</li>
   <li>In online quick match, while you wait for an opponent, your room appears in a list of open rooms (code and number of players).</li>
+  <li><strong>Chat in the room with friends:</strong> messages go straight from one device to the other, encrypted (section 3.6). We do not receive or store them, and they are gone when you leave the room. The game hides links, emails, long numbers and bad words, but <strong>do not write personal data</strong>.</li>
+  <li><strong>"Report" in the chat:</strong> only when you tap and confirm. The game sends Firebase Cloud Firestore the last 20 lines of the conversation, with the in-game names and the identifiers of both players, the version and the platform. We use this only to review the report, and delete it after 90 days.</li>
 </ul>
 <h3>3.4 Online match record</h3>
 <ul>
@@ -522,12 +525,12 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
 <h3>3.6 Direct connection to the other player (P2P)</h3>
 <ul>
   <li>Online matches connect the two devices directly (WebRTC). Your device's <strong>IP address</strong> is therefore visible to the other player and to the servers that set up the connection: GDevelop's public P2P server and public STUN servers.</li>
-  <li>Data exchanged between the devices is encrypted (DTLS): moves, in-game name, King, kingdom, chosen deck and, if you are a Supporter, your badge level and number of months.</li>
+  <li>Data exchanged between the devices is encrypted (DTLS): moves, room chat messages, in-game name, King, kingdom, chosen deck and, if you are a Supporter, your badge level and number of months.</li>
 </ul>
 <h3>3.7 Solo match record (against the computer)</h3>
 <ul>
   <li><strong>Use:</strong> to train the game's AI (the computer-controlled opponents) and to understand how matches play out, so we can balance the game, using only data created inside the game. It is not used to train third-party AI models, and it is not sold or shared.</li>
-  <li><strong>On by default.</strong> To turn it off: <em>Settings → "Send anonymous data"</em>. When it is off, nothing is sent and the records waiting on the device are deleted. Despite the button's name, the record is linked to your random ID (3.1). It contains no name, email or location.</li>
+  <li><strong>On by default.</strong> To turn it off: <em>Settings → "Send my matches"</em> ("Send anonymous data" up to version 0.44). When it is off, nothing is sent and the records waiting on the device are deleted. The record is linked to your random ID (3.1). It contains no name, email or location.</li>
   <li>At the end of each match against the computer, including when you leave early, Firebase Cloud Firestore receives a record with your ID (3.1) and:
     <ul>
       <li>the game and rules versions;</li>
@@ -541,7 +544,7 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
       <li>from version 0.45.0, <strong>the moves of the match</strong>: the starting position and every action, yours and the computer's.</li>
     </ul></li>
   <li>Offline, up to 20 records wait on the device and are sent later. Each match is stored only once.</li>
-  <li><strong>Limit per player:</strong> the server keeps your 30 most recent solo matches. The ones past that are deleted from the server after 7 days, usually on the following day.</li>
+  <li><strong>Limit per player:</strong> from 23 December 2026, the server keeps your 30 most recent solo matches. The ones past that are deleted from the server after 7 days, usually on the following day.</li>
   <li><strong>Copy without the ID:</strong> before that, we copy the records to a studio computer <strong>without your ID, the match code, nicknames or the exact time</strong> (only the day). Once the record leaves the server, we have no way to link that copy to you, so it has no time limit and account deletion does not reach it.</li>
 </ul>
 <h3>3.7.1 Match history on the device</h3>
@@ -583,7 +586,6 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
       <li>to make sure what you bought arrives and is not lost between devices.</li>
     </ul></li>
   <li>The match's action list is <strong>processed and discarded</strong>; we do not store it.</li>
-  <li><strong>Older saves:</strong> accounts created before 14 December 2026 send the device's progress once, so it can be brought to the server. Coins carried over this way are capped.</li>
   <li><strong>Email or Google account:</strong> in addition, a copy of the save is kept in the cloud so you can restore your progress on another device (section 8).</li>
 </ul>
 
@@ -705,18 +707,19 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
 <tr><td>Sign-in account (email, Google profile data)</td><td>Until you delete the account in the game or ask by email</td><td>Performance of a contract</td></tr>
 <tr><td>Purchase receipts (section 5.2)</td><td>While the account exists; after deletion, <strong>5 years</strong>, detached from the account</td><td>Legal obligation and the exercise of legal claims (LGPD art. 7, II and VI; Brazilian Consumer Code art. 27)</td></tr>
 <tr><td>Anti-fraud record (section 6)</td><td>While the account exists (last 20 events); after deletion, only the score and counts, for <strong>5 years</strong>, detached from the account</td><td>Legitimate interest and the exercise of legal claims</td></tr>
-<tr><td>"Erased account" marker (a hash of the ID, nothing else)</td><td></td><td>Legitimate interest: stop erased progress from being imported again</td></tr>
+<tr><td>"Erased account" marker (a hash of the ID, nothing else)</td><td><strong>5 years</strong></td><td>Legitimate interest: stop erased progress from being imported again</td></tr>
 <tr><td>Solo match records (3.7)</td><td>The 30 most recent of each player, for up to 12 months; the copy without the ID, no limit</td><td>Legitimate interest, with opt-out</td></tr>
 <tr><td>Online match records (3.4)</td><td>24 months</td><td>Legitimate interest (game balance and stability)</td></tr>
 <tr><td>Decks with no identifier (3.5)</td><td>60 days</td><td>No identifier</td></tr>
 <tr><td>Automatic reports and "Report a problem" (section 7)</td><td>90 days</td><td>Legitimate interest (fixing failures)</td></tr>
+<tr><td>Room chat reports (3.3)</td><td>90 days</td><td>Legitimate interest (safety of the players)</td></tr>
 <tr><td>Journal comments and reports</td><td>180 days</td><td>Performance of a contract / legitimate interest</td></tr>
-<tr><td>Promo codes (email hash, use)</td><td></td><td>Performance of a contract</td></tr>
+<tr><td>Promo codes (email hash, use)</td><td>No automatic limit; erased on request (section 11)</td><td>Performance of a contract</td></tr>
 <tr><td>Online rooms</td><td>Until the room closes; at most 1 hour without a signal</td><td>Performance of a contract</td></tr>
 <tr><td>Temporary browser sign-in record</td><td>Minutes; the next day at the latest</td><td>Performance of a contract</td></tr>
 <tr><td>Server usage-limit counters</td><td>The current day (deleted the next day)</td><td>Legitimate interest (security and cost)</td></tr>
 <tr><td>Try counters (codes, cheat reports)</td><td>Until the account is erased</td><td>Legitimate interest</td></tr>
-<tr><td>Server operational logs</td><td></td><td>Legitimate interest</td></tr>
+<tr><td>Server operational logs</td><td>Google Cloud default period (30 days)</td><td>Legitimate interest</td></tr>
 <tr><td>Save and technical log on the device</td><td>Until you uninstall the app, clear its data or use "Erase my data"</td><td>—</td></tr>
 </tbody></table></div>
 <h3>10.1 Unused accounts</h3>
@@ -724,25 +727,24 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
   <li>If an account's progress is not synced with the server for <strong>12 months</strong>, the game data of that account is erased automatically, as if you had asked for deletion (section 11). This applies only to guest accounts with no purchases; email or Google accounts and accounts with purchases or a Supporter subscription are kept until you delete them.</li>
   <li>The erased data includes: progress, coins (including bought coins), Supporter months, the cloud copy, reports and comments.</li>
   <li>The "Remove ads" purchase comes back with "Restore purchase" on the same Google Play account.</li>
-  <li></li>
 </ul>
 
 <h2 id="delete">11. How to delete your account and data</h2>
 <div class="box">
 <p><strong>In the game, right away</strong> (Settings → Account; needs the internet):</p>
 <ul>
-  <li><strong>Email or Google account — "Delete account" ("Excluir conta"):</strong> deletes the sign-in account, the cloud copy, the progress and coins on the server, the anti-fraud record, your solo match records, your technical reports, your Journal comments and reports, the progress kept on this device and the records waiting to be sent. In online match records your ID is replaced by an irreversible code. The game starts again as a new guest; only your chosen language stays.</li>
+  <li><strong>Email or Google account — "Delete account" ("Excluir conta"):</strong> deletes the sign-in account, the cloud copy, the progress and coins on the server, the anti-fraud record, your solo match records, your technical reports, your Journal comments and reports, the progress kept on this device and the records waiting to be sent. In online match records your ID is replaced by an irreversible code. The game starts again as a new guest; only your chosen language and your choice of sending matches or not stay.</li>
   <li><strong>No account (guest) — "Erase my data" ("Apagar meus dados"):</strong> deletes the same data linked to your guest ID and replaces that ID with a new one.</li>
   <li>Without the internet nothing is half-deleted: the game asks you to try again later.</li>
   <li><strong>Earlier guest sessions:</strong> when a guest signs in to an existing account or signs out, the game first deletes that guest's solo match records, if it is online. If not, those records can be deleted on request by email (below), or they expire within the period in section 10.</li>
 </ul>
 <p><strong>What stays after deletion, and why:</strong></p>
 <ul>
-  <li><strong>Purchase receipts, for 5 years:</strong> order number, product, date, coins and refund; for subscriptions, also the purchase token. They are detached from your account: the ID is replaced by an irreversible code. They are kept to meet tax and consumer-law duties and to defend ourselves in payment disputes. Because the order number also exists in Google Play, this data is <strong>pseudonymised, not anonymous</strong>.</li>
+  <li><strong>Purchase receipts, for 5 years:</strong> order number, product, date, coins and refund. They are detached from your account: the ID is replaced by an irreversible code. They are kept to meet tax and consumer-law duties and to defend ourselves in payment disputes. Because the order number also exists in Google Play, this data is <strong>pseudonymised, not anonymous</strong>.</li>
   <li><strong>Anti-fraud summary, for the same period:</strong> only the score and the counts per reason, detached the same way.</li>
   <li><strong>Erased-account marker:</strong> only the irreversible code, so that erased progress is never imported again.</li>
   <li>If you bought "Remove ads" and later use "Restore purchase" with the same Google Play account, the receipt of that purchase is linked to your new account again. Coins are not delivered again.</li>
-  <li><strong>Promo codes already used:</strong> the use record (email hash and ID) is currently not erased by the deletion. We erase it on request.</li>
+  <li><strong>Promo codes already used:</strong> the use record stays: your ID is replaced by an irreversible code and the email hash is kept. We erase it on request.</li>
   <li>The other player's online match record stays, without your ID.</li>
 </ul>
 <p><strong>By email</strong> to <a href="mailto:skyduckstudio@gmail.com?subject=Duck%20Tactics%20-%20Delete%20account">skyduckstudio@gmail.com</a> with the subject <strong>"Duck Tactics – Delete account"</strong>:</p>

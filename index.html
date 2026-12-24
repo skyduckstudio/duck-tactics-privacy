@@ -41,7 +41,7 @@
 <!-- ======================= PORTUGUÊS ======================= -->
 <section id="pt" lang="pt-BR">
 <h1>Política de Privacidade</h1>
-<p class="meta">Última atualização: 23 de dezembro de 2026 · Vale para a versão 0.45.5 do jogo<br>
+<p class="meta">Última atualização: 24 de dezembro de 2026 · Vale para a versão 0.45.6 do jogo<br>
 Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Resumo</h2>
@@ -129,6 +129,12 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
       <li>dados de estabilidade (dessincronizações, quedas de conexão, latência).</li>
     </ul></li>
   <li>O registro não inclui seu nome no jogo, seu e-mail nem as jogadas.</li>
+</ul>
+<h3>3.4.1 Relato de fim de partida online (moedas quando a conexão cai)</h3>
+<ul>
+  <li>A partir da versão 0.45.6, ao fim de uma partida rápida online (não nas salas com amigos, que não dão moedas), cada aparelho envia ao servidor o seu relato: qual lado ele diz que venceu, se a partida acabou por desistência ou queda, o motivo do fim e o horário. O relato fica no Firebase Realtime Database ligado a um <strong>código curto e irreversível</strong> calculado a partir do seu identificador (não o identificador em si), sem nome e sem e-mail.</li>
+  <li>Serve só para decidir as moedas quando a conexão cai: o servidor compara os relatos dos dois lados para saber quem caiu.</li>
+  <li>É apagado pela limpeza automática depois de <strong>30 dias</strong>. Como não guarda o seu identificador, não é apagado antes pela exclusão de conta.</li>
 </ul>
 <h3>3.5 Baralhos para adversários "fantasma"</h3>
 <ul>
@@ -334,6 +340,7 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 <tr><td>Marca de "conta excluída" (hash do identificador, sem outros dados)</td><td><strong>5 anos</strong></td><td>Legítimo interesse: impedir que o progresso apagado seja importado de novo</td></tr>
 <tr><td>Registros de partidas solo (3.7)</td><td>As 30 mais recentes de cada jogador, por até 12 meses; a cópia sem identificador, sem prazo</td><td>Legítimo interesse, com opção de desligar</td></tr>
 <tr><td>Registros de partidas online (3.4)</td><td>24 meses</td><td>Legítimo interesse (equilíbrio e estabilidade do jogo)</td></tr>
+<tr><td>Relatos de fim de partida online (3.4.1)</td><td>30 dias</td><td>Legítimo interesse (pagar as moedas certas e evitar fraude)</td></tr>
 <tr><td>Baralhos sem identificador (3.5)</td><td>60 dias</td><td>Sem identificador</td></tr>
 <tr><td>Relatórios automáticos e "Reportar problema" (seção 7)</td><td>90 dias</td><td>Legítimo interesse (corrigir falhas)</td></tr>
 <tr><td>Denúncias do chat da sala (3.3)</td><td>90 dias</td><td>Legítimo interesse (segurança dos jogadores)</td></tr>
@@ -446,7 +453,7 @@ Controlador: SkyDuckStudio (W. Reis) · Contato e canal do titular (encarregado)
 <!-- ======================= ENGLISH ======================= -->
 <section id="en" class="lang" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: December 23, 2026 · Applies to game version 0.45.5<br>
+<p class="meta">Last updated: December 24, 2026 · Applies to game version 0.45.6<br>
 Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Summary</h2>
@@ -534,6 +541,12 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
       <li>stability data (desyncs, connection drops, latency).</li>
     </ul></li>
   <li>The record does not include your in-game name, your email or the moves.</li>
+</ul>
+<h3>3.4.1 Online match end report (coins when the connection drops)</h3>
+<ul>
+  <li>Since version 0.45.6, at the end of an online quick match (not in rooms with friends, which give no coins), each device sends the server its report: which side it says won, whether the match ended by forfeit or drop, the end reason and the time. The report is stored in Firebase Realtime Database linked to a <strong>short, irreversible code</strong> computed from your ID (not the ID itself), with no name and no email.</li>
+  <li>It is used only to decide coins when the connection drops: the server compares both sides' reports to know who dropped.</li>
+  <li>It is deleted by the automatic cleanup after <strong>30 days</strong>. Since it does not keep your ID, account deletion does not remove it sooner.</li>
 </ul>
 <h3>3.5 Decks for "ghost" opponents</h3>
 <ul>
@@ -739,6 +752,7 @@ Controller: SkyDuckStudio (W. Reis) · Contact and data subject channel (DPO): <
 <tr><td>"Erased account" marker (a hash of the ID, nothing else)</td><td><strong>5 years</strong></td><td>Legitimate interest: stop erased progress from being imported again</td></tr>
 <tr><td>Solo match records (3.7)</td><td>The 30 most recent of each player, for up to 12 months; the copy without the ID, no limit</td><td>Legitimate interest, with opt-out</td></tr>
 <tr><td>Online match records (3.4)</td><td>24 months</td><td>Legitimate interest (game balance and stability)</td></tr>
+<tr><td>Online match end reports (3.4.1)</td><td>30 days</td><td>Legitimate interest (paying the right coins and preventing fraud)</td></tr>
 <tr><td>Decks with no identifier (3.5)</td><td>60 days</td><td>No identifier</td></tr>
 <tr><td>Automatic reports and "Report a problem" (section 7)</td><td>90 days</td><td>Legitimate interest (fixing failures)</td></tr>
 <tr><td>Room chat reports (3.3)</td><td>90 days</td><td>Legitimate interest (safety of the players)</td></tr>

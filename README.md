@@ -23,3 +23,4 @@ abaixo. A mesma mudança vale para a seção "Segurança dos dados" na Play Cons
 | 2026-12-18 | 0.45.0 | Chat da sala com amigos (mensagens direto entre os aparelhos, não guardadas) e Denunciar no chat (últimas 20 linhas, 90 dias) |
 | 2026-12-21 | 0.45.5 | Apelido guardado na conta (mesmo nome em qualquer aparelho, conferido contra palavras proibidas) e histórico de partidas na conta: 5 mais recentes, 10/20/30 para Apoiadores, com o apelido do adversário (3.2, 3.7.2, prazos e exclusão) |
 | 2026-12-23 | 0.45.5 | Compras de cosméticos e pacotes (moedas não são mais vendidas), Apoiador, P2P, programa de testes, público 18+ |
+| 2026-12-24 | 0.45.6 | Relato de fim de partida online para pagar moedas quando a conexão cai (código irreversível, sem identificador, 30 dias) (3.4.1 e prazos) |

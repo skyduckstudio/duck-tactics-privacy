@@ -41,7 +41,7 @@
 <!-- ======================= PORTUGUÊS ======================= -->
 <section id="pt" lang="pt-BR">
 <h1>Política de Privacidade</h1>
-<p class="meta">Última atualização: 24 de dezembro de 2026 · Vale para a versão 0.45.6 do jogo<br>
+<p class="meta">Última atualização: 29 de dezembro de 2026 · Vale para a versão 0.46.0 do jogo<br>
 Controlador: SkyDuck Studio (W. Reis) · Contato e canal do titular (encarregado): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Resumo</h2>
@@ -160,8 +160,10 @@ Controlador: SkyDuck Studio (W. Reis) · Contato e canal do titular (encarregado
       <li>quais classes de peça eliminaram quais;</li>
       <li>quantas vezes o "Último Golpe" disparou;</li>
       <li>seus ataques que perderam o combate, com os números e o motivo;</li>
-      <li>a partir da versão 0.45.0, <strong>as jogadas da partida</strong>: a posição inicial e cada ação, sua e do computador.</li>
+      <li>a partir da versão 0.45.0, <strong>as jogadas da partida</strong>: a posição inicial e cada ação, sua e do computador;</li>
+      <li>a partir da versão 0.46.0, quando você sai antes do fim: como saiu (botão Desistir, voltar, fechar o app ou tempo esgotado), em que turno e quantos segundos depois do início.</li>
     </ul></li>
+  <li><strong>Etapas do começo (a partir da versão 0.46.0):</strong> num aparelho em que o jogo nunca foi aberto, o Firestore recebe uma vez cada etapa: primeira abertura, primeiro passo do tutorial, fim do tutorial, primeira partida, volta no dia seguinte e volta depois de 7 dias. Cada etapa leva só o seu identificador (3.1), um número aleatório criado pelo jogo neste aparelho (não é o número do aparelho nem o identifica fora do jogo), a etapa, a versão do jogo, o tipo de aparelho (web, Android), uma marca que diz se o navegador parece automatizado (os robôs de teste da Google Play) e a data. Serve para saber em que ponto os jogadores novos desistem. Segue o mesmo "Enviar minhas partidas"; é apagada com "Apagar meus dados" ou "Excluir conta" (depois disso o aparelho não envia mais etapas), as etapas feitas como convidado são apagadas quando você entra numa conta, e cada etapa é apagada sozinha depois de 12 meses.</li>
   <li>Sem internet, até 20 registros esperam no aparelho e são enviados depois. Cada partida é gravada uma vez só.</li>
   <li><strong>Limite por jogador:</strong> a partir de 23/12/2026, o servidor guarda as suas 30 partidas solo mais recentes. As que passam disso são apagadas do servidor depois de 7 dias, em geral no dia seguinte.</li>
   <li><strong>Cópia sem identificador:</strong> antes disso, copiamos os registros para um computador do estúdio <strong>sem o seu identificador, sem o código da partida, sem apelidos e sem a hora exata</strong> (só o dia). Depois que o registro sai do servidor, não temos como ligar essa cópia a você; por isso ela fica sem prazo e a exclusão da conta não a alcança.</li>
@@ -338,6 +340,7 @@ Controlador: SkyDuck Studio (W. Reis) · Contato e canal do titular (encarregado
 <tr><td>Comprovantes de compra (seção 5.2)</td><td>Enquanto a conta existir; depois da exclusão, <strong>5 anos</strong>, desligados da conta</td><td>Obrigação legal e exercício regular de direitos (art. 7º, II e VI; CDC art. 27)</td></tr>
 <tr><td>Registro antifraude (seção 6)</td><td>Enquanto a conta existir (últimos 20 eventos); depois da exclusão, só a pontuação e as contagens, por <strong>5 anos</strong>, desligadas da conta</td><td>Legítimo interesse e exercício regular de direitos (art. 7º, IX e VI)</td></tr>
 <tr><td>Marca de "conta excluída" (hash do identificador, sem outros dados)</td><td><strong>5 anos</strong></td><td>Legítimo interesse: impedir que o progresso apagado seja importado de novo</td></tr>
+<tr><td>Etapas do começo (3.7)</td><td>12 meses</td><td>Legítimo interesse, com opção de desligar</td></tr>
 <tr><td>Registros de partidas solo (3.7)</td><td>As 30 mais recentes de cada jogador, por até 12 meses; a cópia sem identificador, sem prazo</td><td>Legítimo interesse, com opção de desligar</td></tr>
 <tr><td>Registros de partidas online (3.4)</td><td>24 meses</td><td>Legítimo interesse (equilíbrio e estabilidade do jogo)</td></tr>
 <tr><td>Relatos de fim de partida online (3.4.1)</td><td>30 dias</td><td>Legítimo interesse (pagar as moedas certas e evitar fraude)</td></tr>
@@ -453,7 +456,7 @@ Controlador: SkyDuck Studio (W. Reis) · Contato e canal do titular (encarregado
 <!-- ======================= ENGLISH ======================= -->
 <section id="en" class="lang" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: December 24, 2026 · Applies to game version 0.45.6<br>
+<p class="meta">Last updated: December 29, 2026 · Applies to game version 0.46.0<br>
 Controller: SkyDuck Studio (W. Reis) · Contact and data subject channel (DPO): <a href="mailto:skyduckstudio@gmail.com">skyduckstudio@gmail.com</a></p>
 
 <h2>1. Summary</h2>
@@ -572,8 +575,10 @@ Controller: SkyDuck Studio (W. Reis) · Contact and data subject channel (DPO): 
       <li>which piece classes eliminated which;</li>
       <li>how often "Último Golpe" triggered;</li>
       <li>your attacks that lost the combat, with the numbers and the reason;</li>
-      <li>from version 0.45.0, <strong>the moves of the match</strong>: the starting position and every action, yours and the computer's.</li>
+      <li>from version 0.45.0, <strong>the moves of the match</strong>: the starting position and every action, yours and the computer's;</li>
+      <li>from version 0.46.0, when you leave before the end: how you left (Give up button, back, closing the app or time out), on which turn and how many seconds after the start.</li>
     </ul></li>
+  <li><strong>First steps (from version 0.46.0):</strong> on a device where the game was never opened, Firestore receives each step once: first opening, first tutorial step, end of the tutorial, first match, coming back the next day and coming back after 7 days. Each step carries only your identifier (3.1), a random number the game creates on this device (not the device's number; it does not identify you outside the game), the step, the game version, the device type (web, Android), a flag that says whether the browser looks automated (the Google Play test robots) and the date. It tells us where new players give up. It follows the same "Send my matches" setting; it is deleted with "Delete my data" or "Delete account" (after that the device sends no more steps), the steps made as a guest are deleted when you sign in to an account, and each step is deleted on its own after 12 months.</li>
   <li>Offline, up to 20 records wait on the device and are sent later. Each match is stored only once.</li>
   <li><strong>Limit per player:</strong> from 23 December 2026, the server keeps your 30 most recent solo matches. The ones past that are deleted from the server after 7 days, usually on the following day.</li>
   <li><strong>Copy without the ID:</strong> before that, we copy the records to a studio computer <strong>without your ID, the match code, nicknames or the exact time</strong> (only the day). Once the record leaves the server, we have no way to link that copy to you, so it has no time limit and account deletion does not reach it.</li>
@@ -750,6 +755,7 @@ Controller: SkyDuck Studio (W. Reis) · Contact and data subject channel (DPO): 
 <tr><td>Purchase receipts (section 5.2)</td><td>While the account exists; after deletion, <strong>5 years</strong>, detached from the account</td><td>Legal obligation and the exercise of legal claims (LGPD art. 7, II and VI; Brazilian Consumer Code art. 27)</td></tr>
 <tr><td>Anti-fraud record (section 6)</td><td>While the account exists (last 20 events); after deletion, only the score and counts, for <strong>5 years</strong>, detached from the account</td><td>Legitimate interest and the exercise of legal claims</td></tr>
 <tr><td>"Erased account" marker (a hash of the ID, nothing else)</td><td><strong>5 years</strong></td><td>Legitimate interest: stop erased progress from being imported again</td></tr>
+<tr><td>First steps (3.7)</td><td>12 months</td><td>Legitimate interest, with an option to turn it off</td></tr>
 <tr><td>Solo match records (3.7)</td><td>The 30 most recent of each player, for up to 12 months; the copy without the ID, no limit</td><td>Legitimate interest, with opt-out</td></tr>
 <tr><td>Online match records (3.4)</td><td>24 months</td><td>Legitimate interest (game balance and stability)</td></tr>
 <tr><td>Online match end reports (3.4.1)</td><td>30 days</td><td>Legitimate interest (paying the right coins and preventing fraud)</td></tr>
